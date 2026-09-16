@@ -154,6 +154,7 @@
                         <button onclick="salvarLancamento()" class="px-4 py-2 bg-emerald-600 text-white rounded-lg text-xs font-medium hover:bg-emerald-700 shadow-sm">Salvar Lançamento</button>
                     </div>
                 </div>
+                
                 <div class="space-y-3">
                     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-2 border-b border-slate-200 pb-2">
                         <h4 class="text-xs font-bold text-slate-500 uppercase">Lançamentos Cadastrados</h4>
@@ -163,6 +164,35 @@
                             </button>
                         </div>
                     </div>
+
+                    <!-- NOVO: Filtros por Ano e Fornecedor na Listagem -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 bg-slate-100 p-2.5 rounded-xl border border-slate-200">
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Filtrar por Ano:</label>
+                            <select id="filtro-lista-ano" onchange="renderizarLancamentosRecentes()" class="w-full border border-slate-300 rounded-lg p-1.5 text-xs bg-white font-medium focus:outline-none">
+                                <option value="TODOS">Todos os Anos</option>
+                                <option value="2026">2026</option>
+                                <option value="2025">2025</option>
+                                <option value="2024">2024</option>
+                                <option value="2023">2023</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Filtrar por Fornecedor:</label>
+                            <select id="filtro-lista-canal" onchange="renderizarLancamentosRecentes()" class="w-full border border-slate-300 rounded-lg p-1.5 text-xs bg-white font-medium focus:outline-none">
+                                <option value="TODOS">Todos os Fornecedores</option>
+                                <option value="BOEHRINGER">BOEHRINGER</option>
+                                <option value="PREMIER">PREMIER</option>
+                                <option value="OURO FINO">OURO FINO</option>
+                                <option value="ORGANACT PET">ORGANACT PET</option>
+                                <option value="AVERT">AVERT</option>
+                                <option value="VANSIL">VANSIL</option>
+                                <option value="MUNDO ANIMAL">MUNDO ANIMAL</option>
+                                <option value="FARMINA">FARMINA</option>
+                            </select>
+                        </div>
+                    </div>
+
                     <div id="lista-lancamentos-recentes" class="max-h-56 overflow-y-auto space-y-1.5 text-xs text-slate-600 pr-1"></div>
                 </div>
             </div>
@@ -384,13 +414,22 @@
             const container = document.getElementById('lista-lancamentos-recentes');
             container.innerHTML = '';
 
-            if (lancamentos.length === 0) {
-                container.innerHTML = '<p class="text-slate-400 py-2">Nenhum lançamento registrado.</p>';
+            const anoFiltroLista = document.getElementById('filtro-lista-ano').value;
+            const canalFiltroLista = document.getElementById('filtro-lista-canal').value;
+
+            // Filtra os lançamentos respeitando os selects do painel
+            let lancamentosFiltrados = lancamentos.map((l, originalIdx) => ({ l, originalIdx })).filter(({ l }) => {
+                let matchAno = (anoFiltroLista === "TODOS" || l.ano === anoFiltroLista);
+                let matchCanal = (canalFiltroLista === "TODOS" || l.canal === canalFiltroLista);
+                return matchAno && matchCanal;
+            });
+
+            if (lancamentosFiltrados.length === 0) {
+                container.innerHTML = '<p class="text-slate-400 py-2">Nenhum lançamento encontrado com os filtros selecionados.</p>';
                 return;
             }
 
-            lancamentos.slice().reverse().forEach((l, idx) => {
-                const realIdx = lancamentos.length - 1 - idx;
+            lancamentosFiltrados.slice().reverse().forEach(({ l, originalIdx }) => {
                 const canalObj = canais.find(c => c.id === l.canal);
                 const div = document.createElement('div');
                 div.className = 'flex justify-between items-center bg-white p-2.5 rounded-lg border border-slate-200 gap-2 shadow-xs';
@@ -401,8 +440,8 @@
                         ${l.desc ? `<div class="text-slate-400 text-[10px] truncate">${l.desc}</div>` : ''}
                     </div>
                     <div class="flex items-center space-x-1.5 shrink-0">
-                        <button onclick="abrirEdicaoNoPainel(${realIdx})" class="text-blue-500 hover:text-blue-700 p-1.5 bg-blue-50 hover:bg-blue-100 rounded transition" title="Editar"><i class="fa-solid fa-pen"></i></button>
-                        <button onclick="removerLancamento(${realIdx})" class="text-red-500 hover:text-red-700 p-1.5 bg-red-50 hover:bg-red-100 rounded transition" title="Excluir"><i class="fa-solid fa-trash"></i></button>
+                        <button onclick="abrirEdicaoNoPainel(${originalIdx})" class="text-blue-500 hover:text-blue-700 p-1.5 bg-blue-50 hover:bg-blue-100 rounded transition" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="removerLancamento(${originalIdx})" class="text-red-500 hover:text-red-700 p-1.5 bg-red-50 hover:bg-red-100 rounded transition" title="Excluir"><i class="fa-solid fa-trash"></i></button>
                     </div>
                 `;
                 container.appendChild(div);
