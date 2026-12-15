@@ -430,8 +430,8 @@
             const desc = document.getElementById('lanc-desc').value || "Lançamento DRE Anual";
             const indexEditando = parseInt(document.getElementById('lanc-index-editando').value);
 
-            if (isNaN(valor) || valor <= 0) {
-                alert('Por favor, informe um valor numérico válido.');
+            if (isNaN(valor) || valor === 0) {
+                alert('Por favor, informe um valor numérico válido (diferente de zero).');
                 return;
             }
 
@@ -609,7 +609,7 @@
                         let valAcum = seletorValor(acumuladoAno);
                         let baseAcumAV = acumuladoAno.receita_liquida !== 0 ? acumuladoAno.receita_liquida : 1;
                         let avAcum = (valAcum / baseAcumAV) * 100;
-                        let valAcumExibicao = forcarParenteses && valAcum > 0 ? -valAcum : valAcum;
+                        let valAcumExibicao = forcarParenteses ? -valAcum : valAcum;
 
                         html += `
                             <td class="py-2.5 px-2 text-right border-l border-slate-200">${formatarMoeda(valAcumExibicao, isHeader || isSubtotal)}</td>
@@ -671,7 +671,7 @@
                         let val = seletorValor(dadosMes);
                         let baseAV = dadosMes.receita_liquida !== 0 ? dadosMes.receita_liquida : 1;
                         let av = (val / baseAV) * 100;
-                        let valExibicao = forcarParenteses && val > 0 ? -val : val;
+                        let valExibicao = forcarParenteses ? -val : val;
 
                         html += `
                             <td class="py-2.5 px-2 text-right border-l border-slate-200">${formatarMoeda(valExibicao, isHeader || isSubtotal)}</td>
@@ -682,7 +682,7 @@
                     let valTot = seletorValor(total2027);
                     let baseTotAV = total2027.receita_liquida !== 0 ? total2027.receita_liquida : 1;
                     let avTot = (valTot / baseTotAV) * 100;
-                    let valTotExibicao = forcarParenteses && valTot > 0 ? -valTot : valTot;
+                    let valTotExibicao = forcarParenteses ? -valTot : valTot;
 
                     html += `
                         <td class="py-2.5 px-2 text-right border-l border-slate-300 bg-slate-50/70">${formatarMoeda(valTotExibicao, isHeader || isSubtotal)}</td>
@@ -736,7 +736,7 @@
 
                     let val = seletorValor(dadosAno);
                     let av = (val / baseAV) * 100;
-                    let valExibicao = forcarParenteses && val > 0 ? -val : val;
+                    let valExibicao = forcarParenteses ? -val : val;
 
                     tr.innerHTML = `
                         <td class="px-4 py-2.5 coluna-fixa">${nome}</td>
@@ -796,7 +796,7 @@
                         let val = seletorValor(dadosAno);
                         let baseAV = dadosAno.receita_liquida !== 0 ? dadosAno.receita_liquida : 1;
                         let av = (val / baseAV) * 100;
-                        let valExibicao = forcarParenteses && val > 0 ? -val : val;
+                        let valExibicao = forcarParenteses ? -val : val;
 
                         html += `
                             <td class="py-2.5 px-2 text-right border-l border-slate-200">${formatarMoeda(valExibicao, isHeader || isSubtotal)}</td>
