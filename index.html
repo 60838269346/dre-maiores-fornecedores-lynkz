@@ -58,7 +58,7 @@
                 <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Exercício (Ano / Visão)</label>
                 <select id="filtro-ano" onchange="atualizarAnoFiltro()" class="border border-slate-300 rounded-lg p-2 text-xs font-semibold focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-white">
                     <option value="TODOS">📊 Visão Ano a Ano (Todos)</option>
-                    <option value="2027">2027 (Mês a Mês)</option>
+                    <option value="2027" selected>2027 (Mês a Mês)</option>
                     <option value="2026">2026</option>
                     <option value="2025">2025</option>
                     <option value="2024">2024</option>
@@ -139,7 +139,6 @@
                             <option value="VANSIL">VANSIL</option>
                             <option value="MUNDO ANIMAL">MUNDO ANIMAL</option>
                             <option value="FARMINA">FARMINA</option>
-                            <option value="DEMAIS FORNECEDORES">DEMAIS FORNECEDORES</option>
                         </select>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
@@ -212,7 +211,6 @@
                                 <option value="VANSIL">VANSIL</option>
                                 <option value="MUNDO ANIMAL">MUNDO ANIMAL</option>
                                 <option value="FARMINA">FARMINA</option>
-                                <option value="DEMAIS FORNECEDORES">DEMAIS FORNECEDORES</option>
                             </select>
                         </div>
                     </div>
@@ -240,7 +238,6 @@
             { id: "VANSIL", nome: "VANSIL" },
             { id: "MUNDO ANIMAL", nome: "MUNDO ANIMAL" },
             { id: "FARMINA", nome: "FARMINA" },
-            { id: "DEMAIS FORNECEDORES", nome: "DEMAIS FORNECEDORES" },
             { id: "CONSOLIDADO", nome: "CONSOLIDADO (TOTAL)" },
             { id: "CONSOLIDADO_LADO_A_LADO", nome: "📊 CONSOLIDADO LADO A LADO" }
         ];
@@ -261,7 +258,7 @@
         ];
 
         let canalAtivo = "BOEHRINGER";
-        let filtroAnoAtivo = "TODOS";
+        let filtroAnoAtivo = "2027";
         let anosLista = ["2023", "2024", "2025", "2026", "2027"];
         let lancamentos = [];
 
@@ -292,6 +289,7 @@
             } catch (e) {
                 console.error("Erro ao carregar da nuvem, usando dados vazios.", e);
             }
+            document.getElementById('filtro-ano').value = filtroAnoAtivo;
             renderizarBotoesCanais();
             calcularEAtualizarDRE();
         }
@@ -537,7 +535,7 @@
 
         function calcularDadosCanalParaAno(nomeCanal, ano) {
             let lancsCanalAno = [];
-            const fornecedoresOficiais = ["BOEHRINGER", "PREMIER", "OURO FINO", "ORGANACT PET", "AVERT", "VANSIL", "MUNDO ANIMAL", "FARMINA", "DEMAIS FORNECEDORES"];
+            const fornecedoresOficiais = ["BOEHRINGER", "PREMIER", "OURO FINO", "ORGANACT PET", "AVERT", "VANSIL", "MUNDO ANIMAL", "FARMINA"];
 
             if (nomeCanal === "CONSOLIDADO") {
                 lancsCanalAno = lancamentos.filter(l => l.ano === ano && fornecedoresOficiais.includes(l.canal));
@@ -577,12 +575,12 @@
                 let theadHtml = '<th class="py-3 px-4 min-w-[240px] coluna-fixa bg-slate-100">Estrutura da DRE</th>';
                 const canaisComparacao = [
                     "BOEHRINGER", "PREMIER", "OURO FINO", "ORGANACT PET", 
-                    "AVERT", "VANSIL", "MUNDO ANIMAL", "FARMINA", "DEMAIS FORNECEDORES", "CONSOLIDADO"
+                    "AVERT", "VANSIL", "MUNDO ANIMAL", "FARMINA", "CONSOLIDADO"
                 ];
                 const rotulosCurtos = {
                     "BOEHRINGER": "BOEHRINGER", "PREMIER": "PREMIER", "OURO FINO": "OURO FINO", 
                     "ORGANACT PET": "ORGANACT", "AVERT": "AVERT", "VANSIL": "VANSIL", 
-                    "MUNDO ANIMAL": "M. ANIMAL", "FARMINA": "FARMINA", "DEMAIS FORNECEDORES": "D. FORNECEDORES",
+                    "MUNDO ANIMAL": "M. ANIMAL", "FARMINA": "FARMINA",
                     "CONSOLIDADO": "TOTAL GERAL"
                 };
                 
