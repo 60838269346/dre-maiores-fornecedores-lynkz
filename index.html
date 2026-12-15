@@ -58,6 +58,7 @@
                 <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Exercício (Ano / Visão)</label>
                 <select id="filtro-ano" onchange="atualizarAnoFiltro()" class="border border-slate-300 rounded-lg p-2 text-xs font-semibold focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-white">
                     <option value="TODOS">📊 Visão Ano a Ano (Todos)</option>
+                    <option value="2027">2027 (Mês a Mês)</option>
                     <option value="2026">2026</option>
                     <option value="2025">2025</option>
                     <option value="2024">2024</option>
@@ -98,14 +99,34 @@
                 <input type="hidden" id="lanc-index-editando" value="-1">
                 <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
                     <h4 id="form-titulo-painel" class="text-xs font-bold text-slate-700 uppercase tracking-wide">Novo Lançamento Anual</h4>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Exercício (Ano)</label>
-                        <select id="lanc-ano" class="w-full border border-slate-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-                            <option value="2026">2026</option>
-                            <option value="2025">2025</option>
-                            <option value="2024">2024</option>
-                            <option value="2023">2023</option>
-                        </select>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Exercício (Ano)</label>
+                            <select id="lanc-ano" onchange="atualizarVisibilidadeMesPainel()" class="w-full border border-slate-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                                <option value="2027">2027</option>
+                                <option value="2026">2026</option>
+                                <option value="2025">2025</option>
+                                <option value="2024">2024</option>
+                                <option value="2023">2023</option>
+                            </select>
+                        </div>
+                        <div id="campo-mes-2027" class="hidden">
+                            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Mês (Competência 2027)</label>
+                            <select id="lanc-mes" class="w-full border border-slate-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                                <option value="01">01 - Janeiro</option>
+                                <option value="02">02 - Fevereiro</option>
+                                <option value="03">03 - Março</option>
+                                <option value="04">04 - Abril</option>
+                                <option value="05">05 - Maio</option>
+                                <option value="06">06 - Junho</option>
+                                <option value="07">07 - Julho</option>
+                                <option value="08">08 - Agosto</option>
+                                <option value="09">09 - Setembro</option>
+                                <option value="10">10 - Outubro</option>
+                                <option value="11">11 - Novembro</option>
+                                <option value="12">12 - Dezembro</option>
+                            </select>
+                        </div>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Selecione o Fornecedor</label>
@@ -118,6 +139,7 @@
                             <option value="VANSIL">VANSIL</option>
                             <option value="MUNDO ANIMAL">MUNDO ANIMAL</option>
                             <option value="FARMINA">FARMINA</option>
+                            <option value="DEMAIS FORNECEDORES">DEMAIS FORNECEDORES</option>
                         </select>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
@@ -141,13 +163,13 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Valor Anual (R$)</label>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Valor (R$)</label>
                             <input type="text" id="lanc-valor" class="w-full border border-slate-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" placeholder="0.00">
                         </div>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Descrição / Histórico</label>
-                        <input type="text" id="lanc-desc" class="w-full border border-slate-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" placeholder="Ex: Faturamento anual...">
+                        <input type="text" id="lanc-desc" class="w-full border border-slate-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" placeholder="Ex: Faturamento mensal / anual...">
                     </div>
                     <div class="flex justify-end space-x-2 pt-1">
                         <button id="btn-cancelar-edicao" onclick="limparFormularioEdicao()" class="hidden px-3 py-1.5 border border-slate-300 text-slate-600 rounded-lg text-xs font-medium hover:bg-slate-100">Cancelar Edição</button>
@@ -165,12 +187,13 @@
                         </div>
                     </div>
 
-                    <!-- NOVO: Filtros por Ano e Fornecedor na Listagem -->
+                    <!-- Filtros por Ano e Fornecedor na Listagem -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-2 bg-slate-100 p-2.5 rounded-xl border border-slate-200">
                         <div>
                             <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Filtrar por Ano:</label>
                             <select id="filtro-lista-ano" onchange="renderizarLancamentosRecentes()" class="w-full border border-slate-300 rounded-lg p-1.5 text-xs bg-white font-medium focus:outline-none">
                                 <option value="TODOS">Todos os Anos</option>
+                                <option value="2027">2027</option>
                                 <option value="2026">2026</option>
                                 <option value="2025">2025</option>
                                 <option value="2024">2024</option>
@@ -189,6 +212,7 @@
                                 <option value="VANSIL">VANSIL</option>
                                 <option value="MUNDO ANIMAL">MUNDO ANIMAL</option>
                                 <option value="FARMINA">FARMINA</option>
+                                <option value="DEMAIS FORNECEDORES">DEMAIS FORNECEDORES</option>
                             </select>
                         </div>
                     </div>
@@ -216,14 +240,43 @@
             { id: "VANSIL", nome: "VANSIL" },
             { id: "MUNDO ANIMAL", nome: "MUNDO ANIMAL" },
             { id: "FARMINA", nome: "FARMINA" },
+            { id: "DEMAIS FORNECEDORES", nome: "DEMAIS FORNECEDORES" },
             { id: "CONSOLIDADO", nome: "CONSOLIDADO (TOTAL)" },
             { id: "CONSOLIDADO_LADO_A_LADO", nome: "📊 CONSOLIDADO LADO A LADO" }
         ];
 
+        const meses2027 = [
+            { codigo: "01", rotulo: "Jan/27" },
+            { codigo: "02", rotulo: "Fev/27" },
+            { codigo: "03", rotulo: "Mar/27" },
+            { codigo: "04", rotulo: "Abr/27" },
+            { codigo: "05", rotulo: "Mai/27" },
+            { codigo: "06", rotulo: "Jun/27" },
+            { codigo: "07", rotulo: "Jul/27" },
+            { codigo: "08", rotulo: "Ago/27" },
+            { codigo: "09", rotulo: "Set/27" },
+            { codigo: "10", rotulo: "Out/27" },
+            { codigo: "11", rotulo: "Nov/27" },
+            { codigo: "12", rotulo: "Dez/27" }
+        ];
+
         let canalAtivo = "BOEHRINGER";
         let filtroAnoAtivo = "TODOS";
-        let anosLista = ["2023", "2024", "2025", "2026"];
+        let anosLista = ["2023", "2024", "2025", "2026", "2027"];
         let lancamentos = [];
+
+        function atualizarVisibilidadeMesPainel() {
+            const anoSel = document.getElementById('lanc-ano').value;
+            const campoMes = document.getElementById('campo-mes-2027');
+            if (campoMes) {
+                if (anoSel === "2027") {
+                    campoMes.classList.remove('hidden');
+                } else {
+                    campoMes.classList.add('hidden');
+                    document.getElementById('lanc-mes').value = "01";
+                }
+            }
+        }
 
         async function carregarDadosDaNuvem() {
             try {
@@ -301,6 +354,8 @@
             document.getElementById('lanc-valor').value = "";
             document.getElementById('lanc-desc').value = "";
             document.getElementById('lanc-ano').value = "2026";
+            document.getElementById('lanc-mes').value = "01";
+            atualizarVisibilidadeMesPainel();
             if (canalAtivo !== "CONSOLIDADO" && canalAtivo !== "CONSOLIDADO_LADO_A_LADO") {
                 document.getElementById('lanc-canal').value = canalAtivo;
             }
@@ -313,6 +368,8 @@
             document.getElementById('form-titulo-painel').innerText = "Editando Lançamento (Índice #" + realIdx + ")";
             document.getElementById('btn-cancelar-edicao').classList.remove('hidden');
             document.getElementById('lanc-ano').value = l.ano || "2026";
+            document.getElementById('lanc-mes').value = l.mes || "01";
+            atualizarVisibilidadeMesPainel();
             document.getElementById('lanc-canal').value = l.canal || "BOEHRINGER";
             document.getElementById('lanc-tipo').value = l.tipo || "receita_bruta";
             document.getElementById('lanc-valor').value = l.valor;
@@ -365,6 +422,7 @@
 
         async function salvarLancamento() {
             const ano = document.getElementById('lanc-ano').value;
+            const mesSelecionado = String(ano) === "2027" ? (document.getElementById('lanc-mes').value || "01") : "01";
             const canal = document.getElementById('lanc-canal').value;
             const tipo = document.getElementById('lanc-tipo').value;
             let valorStr = document.getElementById('lanc-valor').value.trim().replace(',', '.');
@@ -382,7 +440,7 @@
                 tipo: String(tipo).trim(),
                 valor: Number(valor),
                 desc,
-                mes: "01",
+                mes: String(mesSelecionado).padStart(2, '0'),
                 ano: String(ano)
             };
 
@@ -431,11 +489,13 @@
 
             lancamentosFiltrados.slice().reverse().forEach(({ l, originalIdx }) => {
                 const canalObj = canais.find(c => c.id === l.canal);
+                const mesBadge = l.ano === "2027" ? `<span class="inline-block bg-emerald-50 text-emerald-700 font-bold px-1.5 py-0.5 rounded mr-1">Mês: ${l.mes || "01"}</span>` : '';
                 const div = document.createElement('div');
                 div.className = 'flex justify-between items-center bg-white p-2.5 rounded-lg border border-slate-200 gap-2 shadow-xs';
                 div.innerHTML = `
                     <div class="truncate">
                         <span class="inline-block bg-slate-100 text-slate-700 font-bold px-1.5 py-0.5 rounded mr-1">Ano: ${l.ano}</span>
+                        ${mesBadge}
                         <strong>${canalObj?.nome || l.canal}</strong> - <span class="text-slate-500">${l.tipo}</span>: <span class="font-semibold text-slate-800">${formatarMoeda(l.valor)}</span>
                         ${l.desc ? `<div class="text-slate-400 text-[10px] truncate">${l.desc}</div>` : ''}
                     </div>
@@ -448,17 +508,8 @@
             });
         }
 
-        function calcularDadosCanalParaAno(nomeCanal, ano) {
-            let lancsCanalAno = [];
-            const fornecedoresOficiais = ["BOEHRINGER", "PREMIER", "OURO FINO", "ORGANACT PET", "AVERT", "VANSIL", "MUNDO ANIMAL", "FARMINA"];
-
-            if (nomeCanal === "CONSOLIDADO") {
-                lancsCanalAno = lancamentos.filter(l => l.ano === ano && fornecedoresOficiais.includes(l.canal));
-            } else {
-                lancsCanalAno = lancamentos.filter(l => l.canal === nomeCanal && l.ano === ano);
-            }
-
-            let acumuladoAno = {
+        function consolidarListaLancamentos(listaLancs) {
+            let acumulado = {
                 receita_bruta: 0, deducao_receita: 0, impostos: 0, 
                 receita_intercompany: 0, ajuste_intercompany: 0, receita_liquida: 0,
                 cmv: 0, bonificacoes_concedidas: 0, bonificacoes_recebidas: 0, 
@@ -467,21 +518,44 @@
                 total_desp: 0, ebitda: 0, corporativas_indiretas: 0, ebitda_ajustado: 0
             };
 
-            lancsCanalAno.forEach(l => {
+            listaLancs.forEach(l => {
                 let t = l.tipo;
-                if (acumuladoAno[t] !== undefined) {
-                    acumuladoAno[t] += Number(l.valor);
+                if (acumulado[t] !== undefined) {
+                    acumulado[t] += Number(l.valor);
                 }
             });
 
-            acumuladoAno.receita_liquida = acumuladoAno.receita_bruta - acumuladoAno.deducao_receita - acumuladoAno.impostos + acumuladoAno.receita_intercompany - acumuladoAno.ajuste_intercompany;
-            acumuladoAno.lucro_bruto = acumuladoAno.receita_liquida - acumuladoAno.cmv - acumuladoAno.bonificacoes_concedidas + acumuladoAno.bonificacoes_recebidas;
-            acumuladoAno.lucro_bruto_ajustado = acumuladoAno.lucro_bruto + acumuladoAno.verbas_comerciais;
-            acumuladoAno.total_desp = acumuladoAno.comissoes + acumuladoAno.pessoal + acumuladoAno.comercial + acumuladoAno.pessoal_direta;
-            acumuladoAno.ebitda = acumuladoAno.lucro_bruto_ajustado - acumuladoAno.total_desp;
-            acumuladoAno.ebitda_ajustado = acumuladoAno.ebitda - acumuladoAno.corporativas_indiretas;
+            acumulado.receita_liquida = acumulado.receita_bruta - acumulado.deducao_receita - acumulado.impostos + acumulado.receita_intercompany - acumulado.ajuste_intercompany;
+            acumulado.lucro_bruto = acumulado.receita_liquida - acumulado.cmv - acumulado.bonificacoes_concedidas + acumulado.bonificacoes_recebidas;
+            acumulado.lucro_bruto_ajustado = acumulado.lucro_bruto + acumulado.verbas_comerciais;
+            acumulado.total_desp = acumulado.comissoes + acumulado.pessoal + acumulado.comercial + acumulado.pessoal_direta;
+            acumulado.ebitda = acumulado.lucro_bruto_ajustado - acumulado.total_desp;
+            acumulado.ebitda_ajustado = acumulado.ebitda - acumulado.corporativas_indiretas;
 
-            return { acumuladoAno };
+            return acumulado;
+        }
+
+        function calcularDadosCanalParaAno(nomeCanal, ano) {
+            let lancsCanalAno = [];
+            const fornecedoresOficiais = ["BOEHRINGER", "PREMIER", "OURO FINO", "ORGANACT PET", "AVERT", "VANSIL", "MUNDO ANIMAL", "FARMINA", "DEMAIS FORNECEDORES"];
+
+            if (nomeCanal === "CONSOLIDADO") {
+                lancsCanalAno = lancamentos.filter(l => l.ano === ano && fornecedoresOficiais.includes(l.canal));
+            } else {
+                lancsCanalAno = lancamentos.filter(l => l.canal === nomeCanal && l.ano === ano);
+            }
+
+            let acumuladoAno = consolidarListaLancamentos(lancsCanalAno);
+
+            let mesesObj = {};
+            if (ano === "2027") {
+                meses2027.forEach(m => {
+                    let lancsMes = lancsCanalAno.filter(l => String(l.mes || "01").padStart(2, '0') === m.codigo);
+                    mesesObj[m.codigo] = consolidarListaLancamentos(lancsMes);
+                });
+            }
+
+            return { acumuladoAno, mesesObj };
         }
 
         function calcularEAtualizarDRE() {
@@ -503,12 +577,13 @@
                 let theadHtml = '<th class="py-3 px-4 min-w-[240px] coluna-fixa bg-slate-100">Estrutura da DRE</th>';
                 const canaisComparacao = [
                     "BOEHRINGER", "PREMIER", "OURO FINO", "ORGANACT PET", 
-                    "AVERT", "VANSIL", "MUNDO ANIMAL", "FARMINA", "CONSOLIDADO"
+                    "AVERT", "VANSIL", "MUNDO ANIMAL", "FARMINA", "DEMAIS FORNECEDORES", "CONSOLIDADO"
                 ];
                 const rotulosCurtos = {
                     "BOEHRINGER": "BOEHRINGER", "PREMIER": "PREMIER", "OURO FINO": "OURO FINO", 
                     "ORGANACT PET": "ORGANACT", "AVERT": "AVERT", "VANSIL": "VANSIL", 
-                    "MUNDO ANIMAL": "M. ANIMAL", "FARMINA": "FARMINA", "CONSOLIDADO": "TOTAL GERAL"
+                    "MUNDO ANIMAL": "M. ANIMAL", "FARMINA": "FARMINA", "DEMAIS FORNECEDORES": "D. FORNECEDORES",
+                    "CONSOLIDADO": "TOTAL GERAL"
                 };
                 
                 canaisComparacao.forEach(idC => {
@@ -565,6 +640,79 @@
                 adicionarLinhaLadoALado("(=) EBITDA", dm => dm.ebitda, false, true);
                 adicionarLinhaLadoALado("(-) Despesas Corporativas Indiretas", dm => dm.corporativas_indiretas, false, false, true);
                 adicionarLinhaLadoALado("(=) EBITDA Ajustado", dm => dm.ebitda_ajustado, true, true);
+
+            } else if (filtroAnoAtivo === "2027") {
+                document.getElementById('titulo-dre-canal').innerText = `DRE Detalhada - ${objCanalAtivo.nome} (2027 - Mês a Mês)`;
+                subTitulo.innerText = "Visão Mensal de Janeiro a Dezembro de 2027 e Total Acumulado com Análise Vertical (%)";
+                badgeContainer.innerText = "Base A.V.: Receita Líquida de cada mês / total (100%)";
+
+                let theadHtml = '<th class="py-3 px-4 min-w-[260px] coluna-fixa bg-slate-100">Estrutura da DRE</th>';
+                meses2027.forEach(m => {
+                    theadHtml += `<th class="py-3 px-2 text-right border-l border-slate-300 font-bold bg-slate-100">${m.rotulo}</th>`;
+                    theadHtml += `<th class="py-3 px-2 text-right font-bold bg-slate-100">A.V.</th>`;
+                });
+                theadHtml += `<th class="py-3 px-2 text-right border-l border-slate-300 font-bold bg-slate-200/70">Total 2027</th>`;
+                theadHtml += `<th class="py-3 px-2 text-right font-bold bg-slate-200/70">A.V.</th>`;
+                theadTr.innerHTML = theadHtml;
+
+                let dados2027 = calcularDadosCanalParaAno(canalAtivo, "2027");
+                let mesesObj = dados2027.mesesObj;
+                let total2027 = dados2027.acumuladoAno;
+
+                function adicionarLinhaMensal2027(nome, seletorValor, isHeader = false, isSubtotal = false, forcarParenteses = false) {
+                    let tr = document.createElement('tr');
+                    if (isHeader) tr.className = 'bg-slate-100 font-bold text-slate-900';
+                    else if (isSubtotal) tr.className = 'bg-slate-50 font-semibold text-slate-800 border-t border-b border-slate-200';
+                    else tr.className = 'hover:bg-slate-50/80 transition';
+
+                    let html = `<td class="px-4 py-2.5 coluna-fixa">${nome}</td>`;
+                    meses2027.forEach(m => {
+                        let dadosMes = mesesObj[m.codigo];
+                        let val = seletorValor(dadosMes);
+                        let baseAV = dadosMes.receita_liquida !== 0 ? dadosMes.receita_liquida : 1;
+                        let av = (val / baseAV) * 100;
+                        let valExibicao = forcarParenteses && val > 0 ? -val : val;
+
+                        html += `
+                            <td class="py-2.5 px-2 text-right border-l border-slate-200">${formatarMoeda(valExibicao, isHeader || isSubtotal)}</td>
+                            <td class="py-2.5 px-2 text-right text-slate-500">${formatarPercentual(av, isHeader || isSubtotal)}</td>
+                        `;
+                    });
+
+                    let valTot = seletorValor(total2027);
+                    let baseTotAV = total2027.receita_liquida !== 0 ? total2027.receita_liquida : 1;
+                    let avTot = (valTot / baseTotAV) * 100;
+                    let valTotExibicao = forcarParenteses && valTot > 0 ? -valTot : valTot;
+
+                    html += `
+                        <td class="py-2.5 px-2 text-right border-l border-slate-300 bg-slate-50/70">${formatarMoeda(valTotExibicao, isHeader || isSubtotal)}</td>
+                        <td class="py-2.5 px-2 text-right text-slate-600 bg-slate-50/70">${formatarPercentual(avTot, isHeader || isSubtotal)}</td>
+                    `;
+
+                    tr.innerHTML = html;
+                    tbody.appendChild(tr);
+                }
+
+                adicionarLinhaMensal2027("1. Receita Bruta (Vendas)", dm => dm.receita_bruta, true, false);
+                adicionarLinhaMensal2027("(-) Dedução da Receita Bruta", dm => dm.deducao_receita, false, false, true);
+                adicionarLinhaMensal2027("(-) Impostos sobre Vendas", dm => dm.impostos, false, false, true);
+                adicionarLinhaMensal2027("(+) Receita Intercompany", dm => dm.receita_intercompany, false, false);
+                adicionarLinhaMensal2027("(-) Ajuste Intercompany", dm => dm.ajuste_intercompany, false, false, true);
+                adicionarLinhaMensal2027("(=) Receita Líquida", dm => dm.receita_liquida, false, true);
+                adicionarLinhaMensal2027("(-) CMV (Custo das Mercadorias)", dm => dm.cmv, false, false, true);
+                adicionarLinhaMensal2027("(-) Bonificações Concedidas", dm => dm.bonificacoes_concedidas, false, false, true);
+                adicionarLinhaMensal2027("(+) Bonificações Recebidas", dm => dm.bonificacoes_recebidas, false, false, false);
+                adicionarLinhaMensal2027("(=) Lucro Bruto", dm => dm.lucro_bruto, false, true);
+                adicionarLinhaMensal2027("(+) Verbas Comerciais", dm => dm.verbas_comerciais, false, false);
+                adicionarLinhaMensal2027("(=) Lucro Bruto Ajustado", dm => dm.lucro_bruto_ajustado, false, true);
+                adicionarLinhaMensal2027("(-) Comissões sobre Vendas", dm => dm.comissoes, false, false, true);
+                adicionarLinhaMensal2027("(-) Gastos com Pessoal", dm => dm.pessoal, false, false, true);
+                adicionarLinhaMensal2027("(-) Despesas Comerciais", dm => dm.comercial, false, false, true);
+                adicionarLinhaMensal2027("(-) Despesas com Pessoal Direta", dm => dm.pessoal_direta, false, false, true);
+                adicionarLinhaMensal2027("(=) Total das Despesas Operacionais", dm => dm.total_desp, false, true, true);
+                adicionarLinhaMensal2027("(=) EBITDA", dm => dm.ebitda, false, true);
+                adicionarLinhaMensal2027("(-) Despesas Corporativas Indiretas", dm => dm.corporativas_indiretas, false, false, true);
+                adicionarLinhaMensal2027("(=) EBITDA Ajustado", dm => dm.ebitda_ajustado, true, true);
 
             } else if (filtroAnoAtivo !== "TODOS") {
                 document.getElementById('titulo-dre-canal').innerText = `DRE Detalhada - ${objCanalAtivo.nome} (${filtroAnoAtivo})`;
